@@ -2,6 +2,12 @@
 *
 !.gitignore
 !README.md
+!gambar/
+!gambar/Arsitektur-Model.drawio
+!gambar/GatedMotionNet.svg
+!gambar/GatedMotionNet.png
+!gambar/Fusi-MiniRocket-GatedMotionNet.svg
+!gambar/Fusi-MiniRocket-GatedMotionNet.png
 !requirements.txt
 !requirements-rocket.txt
 !eksperimen/

@@ -180,21 +180,13 @@ Gagasan dua cabang mengacu pada [HCN](https://www.ijcai.org/proceedings/2018/109
 
 **Kontribusi yang diuji** adalah aturan penggabungan pose dan perpindahan yang memanfaatkan cakupan pasangan titik, besar perpindahan, dan sinyal pembalikan arah yang dibobot amplitudo. Bobot gerak dibatasi secara eksplisit oleh cakupan. Sesudah penggabungan, satu modul perhatian berbagi bobot antara dua pola waktu. Kebaruan universal kombinasi tersebut belum diverifikasi.
 
-```mermaid
-flowchart LR
-    X["x, y, m"] --> P["Konvolusi pose"]
-    X --> M["Selisih dua posisi valid"]
-    M --> D["Konvolusi gerak"]
-    M --> G["Cakupan, amplitudo, pembalikan"]
-    G --> W["Gerbang per kanal"]
-    P --> Z["Campuran berbobot"]
-    D --> Z
-    W --> Z
-    Z --> K["Pool dan Conv1D"]
-    K --> A["Perhatian lokal dan berjeda"]
-    A --> V["Rerata dan maksimum"]
-    V --> L["3 skor kelas"]
-```
+![GatedMotionNet menggabungkan pose dan gerak dari 17 sendi melalui gerbang adaptif, atensi temporal, dan klasifikasi tiga aksi basket.](gambar/GatedMotionNet.png)
+
+[Sumber draw.io dua halaman](gambar/Arsitektur-Model.drawio) · [SVG yang dapat diedit](gambar/GatedMotionNet.svg) · [PNG resolusi tinggi](gambar/GatedMotionNet.png)
+
+Baca alur dari atas ke bawah. Ukuran fitur ditulis dalam urutan kanal × waktu untuk satu klip. Encoder pose dan encoder gerak memiliki bobot konvolusi terpisah. Kotak bergaris putus-putus mengatur kontribusi gerak. Pada kedua kisi atensi, sel hitam menunjukkan contoh kelompok waktu yang diproses bersama.
+
+**Untuk menyunting gambar**, unduh berkas draw.io dan buka melalui menu File → Open From → Device di diagrams.net. Pilih tab GatedMotionNet atau Fusi MiniRocket. Klik dua kali label yang ingin diubah. Kotak dan konektor juga dapat dipindahkan. Simpan sumber draw.io, lalu ekspor SVG dengan opsi *Include a copy of my diagram* agar data diagram dapat dibuka kembali. Versi SVG di sini juga memuat objek vektor dan teks yang dapat disunting di Inkscape.
 
 ### Menghitung gerbang dengan tangan
 
@@ -236,6 +228,10 @@ Pada urutan 16 token, kelompok lokal pertama berisi `[0, 1, 2, 3]`. Kelompok ber
 Dengan 24 klip latih, banyak parameter jaringan harus dipelajari dari sedikit contoh. [MiniRocket](https://doi.org/10.1145/3447548.3467231) menyediakan cara lain untuk mendeskripsikan deret waktu. Berbagai pola konvolusi menghasilkan fitur berupa proporsi respons yang melampaui ambang. [Eksperimen mandiri](eksperimen/rocket.py) memakai `MiniRocketMultivariate`, 9.996 fitur, standardisasi, lalu `RidgeClassifier(alpha=1.0)`. Parameter transformasi dan skala hanya dihitung dari 24 klip latih.
 
 [Percobaan fusi](eksperimen/fusi.py) mengambil 96 fitur dari jaringan pada epoch validasi terbaik. Bobot jaringan dibekukan. Tiap blok distandardisasi menurut data latih dan dibagi akar jumlah kolom latih dengan varians positif. Tujuannya agar blok 9.996 fitur tidak otomatis mendominasi blok 96 fitur karena ukurannya. Kedua blok digabung menjadi **10.092 fitur** sebelum Ridge. Normalisasi ini turut mengubah pengaruh regularisasi. Dua kontrol blok tunggal membantu membedakan pengaruh skala dan pengaruh penambahan informasi.
+
+![Fusi eksploratif menggabungkan 9.996 fitur MiniRocket dan 96 fitur GatedMotionNet sebelum klasifikasi Ridge.](gambar/Fusi-MiniRocket-GatedMotionNet.png)
+
+[Sumber draw.io halaman kedua](gambar/Arsitektur-Model.drawio) · [SVG yang dapat diedit](gambar/Fusi-MiniRocket-GatedMotionNet.svg) · [PNG resolusi tinggi](gambar/Fusi-MiniRocket-GatedMotionNet.png)
 
 ## Hasil pengujian
 
