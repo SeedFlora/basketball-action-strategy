@@ -1,0 +1,166 @@
+{
+  "dataset": "haa4d",
+  "pilot": true,
+  "classes": [
+    "dribble",
+    "layup",
+    "shoot"
+  ],
+  "excluded_clips": 0,
+  "split": {
+    "method": "official_HAA4D_clip_indices_00_07__08_09__10_19",
+    "train": {
+      "clips": 24,
+      "per_class": {
+        "dribble": 8,
+        "layup": 8,
+        "shoot": 8
+      }
+    },
+    "validation": {
+      "clips": 6,
+      "per_class": {
+        "dribble": 2,
+        "layup": 2,
+        "shoot": 2
+      }
+    },
+    "test": {
+      "clips": 30,
+      "per_class": {
+        "dribble": 10,
+        "layup": 10,
+        "shoot": 10
+      }
+    }
+  },
+  "seed": 42,
+  "device": "cpu",
+  "model": {
+    "name": "GatedMotionNet",
+    "variant": "hybrid",
+    "training_seconds": 2.5619430000078864,
+    "parameters": 32427,
+    "frames": 32,
+    "batch_size": 8,
+    "epochs": 30,
+    "best_epoch": 11,
+    "validation_macro_f1": 0.8222222222222223,
+    "peak_vram_allocated_bytes": null,
+    "peak_vram_reserved_bytes": null
+  },
+  "test": {
+    "macro_f1": 0.5943562610229276,
+    "accuracy": 0.6333333333333333,
+    "confusion_matrix": [
+      [
+        2,
+        8,
+        0
+      ],
+      [
+        0,
+        8,
+        2
+      ],
+      [
+        0,
+        1,
+        9
+      ]
+    ],
+    "per_class": {
+      "dribble": {
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1-score": 0.3333333333333333,
+        "support": 10.0
+      },
+      "layup": {
+        "precision": 0.47058823529411764,
+        "recall": 0.8,
+        "f1-score": 0.5925925925925926,
+        "support": 10.0
+      },
+      "shoot": {
+        "precision": 0.8181818181818182,
+        "recall": 0.9,
+        "f1-score": 0.8571428571428571,
+        "support": 10.0
+      }
+    }
+  },
+  "shared_action_test": {
+    "classes": [
+      "dribble",
+      "shot"
+    ],
+    "macro_f1": 0.5833333333333334,
+    "accuracy": 0.7333333333333333,
+    "confusion_matrix": [
+      [
+        2,
+        8
+      ],
+      [
+        0,
+        20
+      ]
+    ],
+    "per_class": {
+      "dribble": {
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1-score": 0.3333333333333333,
+        "support": 10.0
+      },
+      "shot": {
+        "precision": 0.7142857142857143,
+        "recall": 1.0,
+        "f1-score": 0.8333333333333334,
+        "support": 20.0
+      }
+    }
+  },
+  "majority_baseline": {
+    "macro_f1": 0.16666666666666666,
+    "accuracy": 0.3333333333333333,
+    "confusion_matrix": [
+      [
+        10,
+        0,
+        0
+      ],
+      [
+        10,
+        0,
+        0
+      ],
+      [
+        10,
+        0,
+        0
+      ]
+    ],
+    "per_class": {
+      "dribble": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "f1-score": 0.5,
+        "support": 10.0
+      },
+      "layup": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 10.0
+      },
+      "shoot": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 10.0
+      }
+    }
+  }
+}

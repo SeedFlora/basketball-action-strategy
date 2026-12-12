@@ -1,0 +1,210 @@
+{
+  "dataset": "SkillCorner Liga ACB 2025-2026",
+  "source_commit": "4bbed2e35e8fdd2cf083e8c8b280b3e5381a2c66",
+  "n_games": 10,
+  "n_attempts": 1348,
+  "n_recorded_shot_events": 1459,
+  "n_excluded_non_fga": 111,
+  "n_team_scores_validated": 20,
+  "make_rate": 0.4495548961424332,
+  "features": [
+    "distance",
+    "closestDefDist",
+    "shotClock",
+    "startGameClock",
+    "period",
+    "dribblesBefore",
+    "releaseTime",
+    "attemptedPoints",
+    "region",
+    "shotType"
+  ],
+  "validation": "StratifiedGroupKFold, group=game_id, pooled out-of-fold predictions",
+  "seed": 42,
+  "folds": [
+    {
+      "fold": 1,
+      "train_games": [
+        114086,
+        114099,
+        114169,
+        114234,
+        178442,
+        179612,
+        184439,
+        188630
+      ],
+      "test_games": [
+        114243,
+        191313
+      ],
+      "test_n": 278
+    },
+    {
+      "fold": 2,
+      "train_games": [
+        114169,
+        114234,
+        114243,
+        178442,
+        179612,
+        184439,
+        188630,
+        191313
+      ],
+      "test_games": [
+        114086,
+        114099
+      ],
+      "test_n": 268
+    },
+    {
+      "fold": 3,
+      "train_games": [
+        114086,
+        114099,
+        114234,
+        114243,
+        179612,
+        184439,
+        188630,
+        191313
+      ],
+      "test_games": [
+        114169,
+        178442
+      ],
+      "test_n": 288
+    },
+    {
+      "fold": 4,
+      "train_games": [
+        114086,
+        114099,
+        114169,
+        114234,
+        114243,
+        178442,
+        179612,
+        191313
+      ],
+      "test_games": [
+        184439,
+        188630
+      ],
+      "test_n": 249
+    },
+    {
+      "fold": 5,
+      "train_games": [
+        114086,
+        114099,
+        114169,
+        114243,
+        178442,
+        184439,
+        188630,
+        191313
+      ],
+      "test_games": [
+        114234,
+        179612
+      ],
+      "test_n": 265
+    }
+  ],
+  "models": {
+    "base_rate": {
+      "roc_auc": 0.48559552720770727,
+      "average_precision": 0.44136642353328337,
+      "brier": 0.2475604999841379
+    },
+    "logistic": {
+      "roc_auc": 0.6311858948698104,
+      "average_precision": 0.6153642141101585,
+      "brier": 0.23438693223612125
+    },
+    "random_forest": {
+      "roc_auc": 0.6433730974175584,
+      "average_precision": 0.6352459484416975,
+      "brier": 0.22707414224537284
+    }
+  },
+  "action_summary": {
+    "dribble": {
+      "n": 13962,
+      "n_drive_events": 660,
+      "description": "Individual dribble events in SkillCorner's dribbles table"
+    },
+    "layup": {
+      "n": 494,
+      "made": 306,
+      "make_rate": 0.6194331983805668,
+      "points_per_attempt": 1.2388663967611335,
+      "mean_expected_points_per_attempt": 1.2156274475845377,
+      "description": "Field goals of type layup"
+    },
+    "shoot": {
+      "n": 828,
+      "made": 291,
+      "make_rate": 0.35144927536231885,
+      "points_per_attempt": 0.9118357487922706,
+      "mean_expected_points_per_attempt": 0.9295024738601649,
+      "description": "Field goals with known shot type other than layup"
+    },
+    "shot_unknown": {
+      "n": 26,
+      "made": 9,
+      "make_rate": 0.34615384615384615,
+      "points_per_attempt": 0.8846153846153846,
+      "mean_expected_points_per_attempt": 0.9280022411322981,
+      "description": "Field goals with missing or unknown shot type"
+    },
+    "all_field_goals": {
+      "n": 1348,
+      "made": 606,
+      "make_rate": 0.4495548961424332,
+      "points_per_attempt": 1.0311572700296736,
+      "mean_expected_points_per_attempt": 1.0343294256175206
+    }
+  },
+  "n_raw_screens": 1520,
+  "n_screen_chances": 1051,
+  "screen_summary": [
+    {
+      "coverage": "blitz",
+      "n": 4,
+      "n_games": 3,
+      "points_per_chance": 0.5,
+      "turnover_rate": 0.0
+    },
+    {
+      "coverage": "ice",
+      "n": 9,
+      "n_games": 5,
+      "points_per_chance": 1.4444444444444444,
+      "turnover_rate": 0.1111111111111111
+    },
+    {
+      "coverage": "over",
+      "n": 696,
+      "n_games": 10,
+      "points_per_chance": 0.8922413793103449,
+      "turnover_rate": 0.11637931034482758
+    },
+    {
+      "coverage": "switch",
+      "n": 122,
+      "n_games": 10,
+      "points_per_chance": 0.7377049180327869,
+      "turnover_rate": 0.13934426229508196
+    },
+    {
+      "coverage": "under",
+      "n": 220,
+      "n_games": 10,
+      "points_per_chance": 0.8590909090909091,
+      "turnover_rate": 0.10454545454545454
+    }
+  ]
+}
